@@ -1,0 +1,45 @@
+:root {
+  --cpp-bg-app: #F2F5F7;
+  --cpp-bg-surface: #FFFFFF;
+  --cpp-bg-subtle: #E8EEF2;
+  --cpp-navy: #183B56;
+  --cpp-blue: #315F7D;
+  --cpp-normal: #287A68;
+  --cpp-normal-bg: #EBF5F2;
+  --cpp-warning: #D59A36;
+  --cpp-warning-bg: #FDF6E9;
+  --cpp-alarm: #C54B4B;
+  --cpp-alarm-bg: #FCEEEE;
+  --cpp-offline: #737F8C;
+  --cpp-offline-bg: #EEF1F4;
+  --cpp-text-primary: #182B3A;
+  --cpp-text-secondary: #4A5D6D;
+  --cpp-border: #DCE4E9;
+  --cpp-border-strong: #C4D1DA;
+}
+
+html {
+  font-size: clamp(14.5px, min(0.86vw, 1.52vh), 33px);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--cpp-bg-app);
+  color: var(--cpp-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--cpp-bg-app);
+}
+
+.font-mono-tabular {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

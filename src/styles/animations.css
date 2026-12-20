@@ -1,0 +1,126 @@
+@keyframes impeller-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fluid-undulate {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(-6px) translateY(1.5px);
+  }
+}
+
+@keyframes thermal-rise {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(2px);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes thermal-cool {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(-2px);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(2px);
+  }
+}
+
+@keyframes alarm-beacon-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes alarm-card-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(197, 75, 75, 0.35), 0 0 0 0 rgba(197, 75, 75, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(197, 75, 75, 0.75), 0 0 14px 2px rgba(197, 75, 75, 0.18);
+  }
+}
+
+@keyframes utility-pipe-blink-red {
+  0%, 54% {
+    background-color: #ff3b3b;
+    box-shadow: 0 0 6px rgba(255, 59, 59, 0.85);
+  }
+  55%, 100% {
+    background-color: #7c2222;
+    box-shadow: none;
+  }
+}
+
+@keyframes utility-pipe-blink-blue {
+  0%, 54% {
+    background-color: #38a8ff;
+    box-shadow: 0 0 6px rgba(56, 168, 255, 0.85);
+  }
+  55%, 100% {
+    background-color: #16406b;
+    box-shadow: none;
+  }
+}
+
+.animate-impeller {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: impeller-spin 1.8s linear infinite;
+}
+
+.animate-fluid-subtle {
+  animation: fluid-undulate 3.2s ease-in-out infinite;
+}
+
+.animate-thermal-heat {
+  animation: thermal-rise 2.2s ease-in-out infinite;
+}
+
+.animate-thermal-cool {
+  animation: thermal-cool 2.2s ease-in-out infinite;
+}
+
+.animate-alarm-beacon {
+  animation: alarm-beacon-pulse 1.6s ease-in-out infinite;
+}
+
+.animate-alarm-border {
+  animation: alarm-card-ring 2.2s ease-in-out infinite;
+}
+
+.animate-utility-blink-red {
+  animation: utility-pipe-blink-red 0.55s linear infinite;
+}
+
+.animate-utility-blink-blue {
+  animation: utility-pipe-blink-blue 0.55s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-impeller,
+  .animate-fluid-subtle,
+  .animate-thermal-heat,
+  .animate-thermal-cool,
+  .animate-alarm-beacon,
+  .animate-alarm-border,
+  .animate-utility-blink-red,
+  .animate-utility-blink-blue {
+    animation: none !important;
+  }
+}

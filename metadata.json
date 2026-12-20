@@ -1,0 +1,6 @@
+{
+  "name": "GSK CPP Plant Monitoring System",
+  "description": "Industrial pharmaceutical liquid manufacturing Critical Process Parameter (CPP) monitoring and alarm visualization system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
