@@ -1,42 +1,39 @@
-import { useEffect, useState } from 'react';
+// Replaces src/hooks/useAlarmAudio.ts: each screen plays its own uploaded file.
+import { useEffect, useRef } from 'react';
 import { ScreenNumber } from '../data/vessels';
-import { alarmAudioEngine, AudioReadinessState } from '../services/audio/audioEngine';
-import { resolveActiveAudioCategories } from '../services/audio/audioZones';
 import { useMonitoringStore } from '../store/monitoringStore';
+import { useAudioFiles } from './useSimulation';
 
 export function useAlarmAudio(screen: ScreenNumber) {
   const alarms = useMonitoringStore((s) => s.alarms);
-  const [readiness, setReadiness] = useState<AudioReadinessState>(() =>
-    alarmAudioEngine.getReadiness()
-  );
+  const url = useAudioFiles((s) => s.urls[screen]);
+  const player = useRef<HTMLAudioElement | null>(null);
 
+  // A new player whenever this screen's file changes.
   useEffect(() => {
-    return alarmAudioEngine.subscribe(setReadiness);
-  }, []);
-
-  // Unlock audio automatically on first user gesture anywhere in the browser
-  useEffect(() => {
-    const handleGesture = () => {
-      void alarmAudioEngine.unlock();
-    };
-    window.addEventListener('pointerdown', handleGesture, { passive: true });
-    window.addEventListener('keydown', handleGesture, { passive: true });
+    if (!url) return;
+    const audio = new Audio(url);
+    audio.loop = true;
+    player.current = audio;
     return () => {
-      window.removeEventListener('pointerdown', handleGesture);
-      window.removeEventListener('keydown', handleGesture);
+      audio.pause();
+      player.current = null;
     };
-  }, []);
+  }, [url]);
 
-  // Sync active categories without restarting audio on unrelated store ticks
+  // Loop while this screen has an unacknowledged alarm (screen 4 = all alarms).
   useEffect(() => {
-    const activeCategories = resolveActiveAudioCategories(screen, alarms);
-    alarmAudioEngine.syncActiveCategories(activeCategories);
-  }, [screen, alarms]);
-
-  return {
-    readiness,
-    unlockAudio: () => alarmAudioEngine.unlock(),
-    toggleMute: () => alarmAudioEngine.setMuted(!alarmAudioEngine.getIsMuted()),
-    isMuted: readiness === 'muted',
-  };
+    const audio = player.current;
+    if (!audio) return;
+    const ringing = alarms.some(
+      (a) => a.lifecycleState === 'active_unack' && (screen === 4 || a.assignedScreen === screen)
+    );
+    if (ringing) {
+      // Retries on the next poll if the browser blocks autoplay.
+      if (audio.paused) void audio.play().catch(() => {});
+    } else {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+  }, [alarms, screen, url]);
 }
